@@ -1,0 +1,649 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Johnathon Builds · Custom Websites for Local Businesses</title>
+  <meta name="description" content="Custom websites for local businesses. Built overnight, live within 24 hours. $250 setup + $25/month for landing pages, $500 setup + $50/month for online stores. Based in Sandwich, IL." />
+  <meta property="og:title" content="Johnathon Builds · Custom websites for local businesses" />
+  <meta property="og:description" content="I build your site overnight as a free demo. You see it before you pay anything. $250 setup converts it to live with your real info, then $25/month covers hosting and support." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #050810;
+      --bg-card: #0c1018;
+      --bg-card-hover: #131826;
+      --border: #1a1f2e;
+      --border-strong: #2a3145;
+      --text-primary: #f1f5fa;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-deep: #b45309;
+      --max-width: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.011em;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-feature-settings: 'tnum' 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 8, 16, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--amber-bright), var(--amber-deep));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #050810; font-size: 15px; letter-spacing: -0.02em;
+    }
+    .brand-text { font-weight: 700; letter-spacing: -0.02em; }
+    .brand-text-sub {
+      font-size: 10px; color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.2em; font-weight: 600;
+    }
+    nav .links { display: flex; gap: 32px; list-style: none; }
+    nav .links a {
+      color: var(--text-secondary); font-size: 14px; font-weight: 500; transition: color 150ms;
+    }
+    nav .links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      background: var(--amber-bright); color: #050810;
+      padding: 10px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 14px;
+      transition: transform 150ms, box-shadow 150ms;
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4);
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px -8px rgba(251, 191, 36, 0.5);
+    }
+    @media (max-width: 768px) { nav .links { display: none; } }
+
+    /* ---------- HERO ---------- */
+    .hero { padding: 100px 0 80px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ''; position: absolute; top: -40%; right: -10%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18), transparent 60%);
+      pointer-events: none; filter: blur(40px);
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--amber-bright);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--amber-bright); }
+    h1 {
+      font-size: clamp(40px, 6vw, 78px);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.02;
+      margin-bottom: 28px; max-width: 950px;
+    }
+    h1 .accent { color: var(--amber-bright); font-style: italic; }
+    .hero-sub {
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--text-secondary);
+      max-width: 640px; margin-bottom: 40px; line-height: 1.55;
+    }
+    .hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--amber-bright); color: #050810;
+      padding: 16px 30px; border-radius: 12px;
+      font-weight: 700; font-size: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 150ms, box-shadow 150ms;
+      box-shadow: 0 8px 24px -8px rgba(251, 191, 36, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -8px rgba(251, 191, 36, 0.55);
+    }
+    .btn-secondary {
+      background: transparent; color: var(--text-primary);
+      padding: 16px 28px; border-radius: 12px;
+      font-weight: 600; font-size: 16px;
+      border: 1px solid var(--border-strong);
+      transition: border-color 150ms, background 150ms;
+    }
+    .btn-secondary:hover {
+      border-color: var(--amber-bright);
+      background: rgba(251, 191, 36, 0.05);
+    }
+    .hero-stats {
+      display: flex; gap: 60px; margin-top: 80px; padding-top: 40px;
+      border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .hero-stat .num { font-size: 42px; font-weight: 800; color: var(--amber-bright); letter-spacing: -0.02em; line-height: 1; }
+    .hero-stat .label {
+      font-size: 12px; color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 0.12em; font-weight: 600; margin-top: 6px;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 100px 0; position: relative; }
+    .section-head { margin-bottom: 56px; max-width: 720px; }
+    .section-head .eyebrow { margin-bottom: 16px; }
+    .section-head h2 {
+      font-size: clamp(32px, 4vw, 52px); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 16px;
+    }
+    .section-head p { font-size: 18px; color: var(--text-secondary); line-height: 1.55; }
+
+    /* ---------- PROCESS ---------- */
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .process-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px 32px;
+    }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      color: var(--amber-bright); font-weight: 700; letter-spacing: 0.1em;
+    }
+    .process-card h3 { font-size: 24px; font-weight: 700; margin: 12px 0; letter-spacing: -0.02em; }
+    .process-card p { color: var(--text-secondary); line-height: 1.6; }
+    @media (max-width: 768px) { .process-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- PRICING ---------- */
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .pricing-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px;
+      position: relative; overflow: hidden;
+      transition: border-color 200ms, transform 200ms;
+    }
+    .pricing-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .pricing-card.featured {
+      border-color: rgba(251, 191, 36, 0.35);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.05), var(--bg-card));
+    }
+    .pricing-card.featured::after {
+      content: 'Most popular';
+      position: absolute; top: 24px; right: 24px;
+      background: var(--amber-bright); color: #050810;
+      font-size: 10px; font-weight: 800; padding: 5px 12px;
+      border-radius: 100px; text-transform: uppercase; letter-spacing: 0.15em;
+    }
+    .package-name {
+      font-size: 13px; color: var(--amber-bright); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.15em;
+    }
+    .price-row { margin: 16px 0 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price-main { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .price-period { color: var(--text-muted); font-size: 14px; }
+    .price-sub { color: var(--text-secondary); font-size: 16px; }
+    .price-sub .num { color: var(--amber-bright); font-weight: 700; }
+    .pricing-card h3 { font-size: 18px; font-weight: 700; margin: 28px 0 16px; }
+    .features { list-style: none; padding: 0; margin: 0 0 32px; }
+    .features li {
+      padding: 9px 0; color: var(--text-secondary);
+      display: flex; gap: 12px; line-height: 1.4; font-size: 15px;
+    }
+    .features li::before {
+      content: '✓'; color: var(--amber-bright); font-weight: 800; flex-shrink: 0;
+    }
+    .pricing-card .btn-primary { width: 100%; justify-content: center; }
+    @media (max-width: 768px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- PORTFOLIO ---------- */
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .work-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      transition: transform 200ms, border-color 200ms, box-shadow 200ms;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 0 20px 50px -20px rgba(251, 191, 36, 0.25);
+    }
+    .work-preview {
+      aspect-ratio: 16 / 10; position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 28px 20px; text-align: center;
+    }
+    .browser-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 28px;
+      background: rgba(0, 0, 0, 0.32);
+      display: flex; align-items: center; padding: 0 12px; gap: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .browser-bar .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+    .browser-bar .url {
+      flex: 1; text-align: center; font-size: 10px;
+      color: rgba(255, 255, 255, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      padding-right: 24px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .work-name {
+      font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+      line-height: 1.05; margin-top: 18px;
+    }
+    .work-tagline {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      margin-top: 8px; opacity: 0.72; font-weight: 600;
+    }
+    .work-meta {
+      padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border);
+    }
+    .work-town { font-size: 13px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .work-type { font-size: 10px; color: var(--amber-bright); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+
+    .theme-1 { background: linear-gradient(135deg, #3d2814 0%, #1a0f06 100%); color: #f5d4a3; }
+    .theme-1 .work-name { font-family: 'Playfair Display', Georgia, serif; }
+    .theme-2 { background: linear-gradient(135deg, #f0e1c8 0%, #d4b888 100%); color: #4a2f14; }
+    .theme-3 { background: linear-gradient(135deg, #1a1a1a 0%, #050505 100%); color: #d4d4d4; }
+    .theme-4 { background: linear-gradient(135deg, #a8d8c4 0%, #6ab39c 100%); color: #1a3a2e; }
+    .theme-5 { background: linear-gradient(135deg, #0a2818 0%, #1f4632 100%); color: #d4a574; }
+    .theme-6 { background: linear-gradient(135deg, #ff6b9d 0%, #fbbf24 100%); color: #3a0d1a; }
+    .theme-7 { background: linear-gradient(135deg, #0a0a0a 0%, #1f1f1f 100%); color: #ffffff; }
+    .theme-7 .work-name { letter-spacing: -0.04em; }
+    .theme-8 { background: linear-gradient(135deg, #fcecd6 0%, #f0d0a0 100%); color: #5a3018; }
+    .theme-9 { background: linear-gradient(135deg, #1f1c14 0%, #2e2718 100%); color: #e8c98a; }
+    .theme-9 .work-name { font-style: italic; }
+    .theme-10 { background: linear-gradient(135deg, #4a7090 0%, #1f3e58 100%); color: #f0f5fa; }
+
+    @media (max-width: 1024px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .work-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; }
+    .about-text p {
+      font-size: 17px; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 20px;
+    }
+    .about-text strong { color: var(--text-primary); font-weight: 700; }
+    .about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .about-stat {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px 24px;
+    }
+    .about-stat .num {
+      font-size: 36px; font-weight: 800; color: var(--amber-bright);
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .about-stat .label { font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ---------- CONTACT ---------- */
+    .contact-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(251, 191, 36, 0.07) 100%);
+      padding: 120px 0; text-align: center;
+    }
+    .contact-section h2 {
+      font-size: clamp(40px, 5vw, 64px); font-weight: 800;
+      letter-spacing: -0.03em; margin-bottom: 20px; line-height: 1.05;
+    }
+    .contact-section .accent { color: var(--amber-bright); font-style: italic; }
+    .contact-section p {
+      font-size: 19px; color: var(--text-secondary);
+      max-width: 560px; margin: 0 auto 40px; line-height: 1.55;
+    }
+    .contact-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      padding: 18px 28px; border-radius: 14px;
+      color: var(--text-primary); font-weight: 600; font-size: 16px;
+      transition: border-color 200ms, transform 150ms;
+    }
+    .contact-link:hover {
+      border-color: var(--amber-bright);
+      transform: translateY(-2px);
+    }
+    .contact-link svg { width: 20px; height: 20px; color: var(--amber-bright); }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 13px;
+    }
+    footer .container {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    .fade-up {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="#" class="brand" aria-label="Johnathon Builds home">
+          <div class="brand-mark">JR</div>
+          <div>
+            <div class="brand-text">Johnathon Builds</div>
+            <div class="brand-text-sub">Custom websites · Sandwich, IL</div>
+          </div>
+        </a>
+        <ul class="links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Get a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Sandwich, IL · est. 2026</div>
+        <h1>
+          Custom websites for local businesses — <span class="accent">built overnight,</span> live the next day.
+        </h1>
+        <p class="hero-sub">
+          I build your site as a free demo before we even talk. You see it on your phone, decide if you want it. The $250 setup converts the demo to live with your real hours, real photos, and real prices. Then $25 a month covers hosting, support, and unlimited edits. No contracts.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn-primary">Start a project →</a>
+          <a href="#work" class="btn-secondary">See the work</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">10</div><div class="label">Sites in one night</div></div>
+          <div class="hero-stat"><div class="num">&lt;24h</div><div class="label">Demo to live</div></div>
+          <div class="hero-stat"><div class="num">$250</div><div class="label">All-in setup</div></div>
+          <div class="hero-stat"><div class="num">0</div><div class="label">Templates used</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div class="eyebrow">How it works</div>
+          <h2>You don't pay until you see it.</h2>
+          <p>Most agencies want a deposit before they start drawing wireframes. I build the whole site overnight on my own time, then walk into your shop and show it to you. If you like it, the $250 setup unlocks customization with your real info. If you don't, no hard feelings — I'll have built something for the shop next door anyway.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-card fade-up">
+            <div class="step-num">01 · OVERNIGHT</div>
+            <h3>I build the demo for free.</h3>
+            <p>I pull your business info from public listings — name, address, phone, booking link, social media — and build a custom-designed site overnight. No two of my sites look alike. By morning it's live on a real URL, ready to show on your phone.</p>
+          </div>
+          <div class="process-card fade-up">
+            <div class="step-num">02 · IN PERSON</div>
+            <h3>I walk in and show you.</h3>
+            <p>You see your business with a real, working website. Booking button connected, map embedded, social links live. If something's off — a placeholder photo where you want a real one, hours that need updating, a price that's a guess — that's exactly what the setup fee fixes.</p>
+          </div>
+          <div class="process-card fade-up">
+            <div class="step-num">03 · $250 TO GO LIVE</div>
+            <h3>I update with your real info.</h3>
+            <p>Real hours, real photos you send me, real prices, your logo, your email. Every placeholder gets replaced. Once you sign off, the site goes live for real. Then it's $25/month for hosting and unlimited edits. Cancel anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRICING ========== -->
+    <section id="pricing" style="background: rgba(251, 191, 36, 0.02);">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div class="eyebrow">Pricing</div>
+          <h2>Plain and simple. Two packages.</h2>
+          <p>No hidden fees. No annual contracts. Cancel any time — your site stays up through the end of the billing month.</p>
+        </div>
+        <div class="pricing-grid">
+
+          <div class="pricing-card featured fade-up">
+            <div class="package-name">Landing Page</div>
+            <div class="price-row">
+              <span class="num price-main">$250</span>
+              <span class="price-period">one-time setup</span>
+            </div>
+            <div class="price-sub">+ <span class="num">$25</span> / month hosting &amp; support</div>
+            <h3>What's included</h3>
+            <ul class="features">
+              <li>Custom-designed single-page site, mobile responsive</li>
+              <li>Book Now button as the #1 CTA — Booksy, Square, Vagaro, Fresha, Calendly, or any other system</li>
+              <li>Hours, services, real photos, Google reviews, embedded map</li>
+              <li>All your social media linked (Facebook, Instagram, TikTok, etc.)</li>
+              <li>Hosted on Vercel with SSL — fast on any phone</li>
+              <li>Unlimited content edits while you're a customer</li>
+              <li>Live within 24 hours of the setup fee</li>
+            </ul>
+            <a href="#contact" class="btn-primary">Get my free demo →</a>
+          </div>
+
+          <div class="pricing-card fade-up">
+            <div class="package-name">Online Store</div>
+            <div class="price-row">
+              <span class="num price-main">$500</span>
+              <span class="price-period">one-time setup</span>
+            </div>
+            <div class="price-sub">+ <span class="num">$50</span> / month hosting &amp; support</div>
+            <h3>What's included</h3>
+            <ul class="features">
+              <li>Everything in Landing Page, plus:</li>
+              <li>Full product catalog — photos, descriptions, pricing</li>
+              <li>Shopping cart with add / remove / quantity controls</li>
+              <li>Checkout via Stripe, Square, PayPal, Venmo, Cash App, or Zelle</li>
+              <li>Up to 50 products at launch ($5 each beyond)</li>
+              <li>Category filters when you stock 6+ products</li>
+              <li>Live within 3 business days of your intake sheet</li>
+            </ul>
+            <a href="#contact" class="btn-primary">Start a store →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PORTFOLIO ========== -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head fade-up">
+          <div class="eyebrow">Recent work</div>
+          <h2>Ten unique sites. One night. All deployed.</h2>
+          <p>Every site below was built on May 15, 2026 — town by town, no two sharing a color palette, font pairing, or layout style. Click any card to see it live on Vercel.</p>
+        </div>
+        <div class="work-grid">
+
+          <a href="https://home-town-barber-shop.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-1">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">home-town-barber-shop.vercel.app</span></div>
+              <div class="work-name">Home Town</div>
+              <div class="work-tagline">Classic · Warm Serif</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Hinckley IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://jacks-barber-earlville.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-2">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">jacks-barber-earlville.vercel.app</span></div>
+              <div class="work-name">Jack's</div>
+              <div class="work-tagline">Vintage Americana</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Earlville IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://allie-qs-barber-shop.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-3">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">allie-qs-barber-shop.vercel.app</span></div>
+              <div class="work-name">Allie Q's</div>
+              <div class="work-tagline">Heritage Monochrome</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Marseilles IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://bobs-barber-shop-streator.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-4">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">bobs-barber-shop-streator.vercel.app</span></div>
+              <div class="work-name">Bob's</div>
+              <div class="work-tagline">Retro Mint Fifties</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Streator IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://sodys-barber-shop.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-5">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">sodys-barber-shop.vercel.app</span></div>
+              <div class="work-name">Sody's</div>
+              <div class="work-tagline">Emerald &amp; Copper</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Streator IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://marks-personality-barber.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-6">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">marks-personality-barber.vercel.app</span></div>
+              <div class="work-name">Mark's</div>
+              <div class="work-tagline">Playful Retro Pop</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Streator IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://fade-master-barbershop.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-7">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">fade-master-barbershop.vercel.app</span></div>
+              <div class="work-name">Fade Master</div>
+              <div class="work-tagline">Bold Streetwear Noir</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Ottawa IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://dimensions-barbers-salon.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-8">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">dimensions-barbers-salon.vercel.app</span></div>
+              <div class="work-name">Dimensions</div>
+              <div class="work-tagline">Soft Modern Family</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Minooka IL</span><span class="work-type">Barber &amp; Salon</span></div>
+          </a>
+
+          <a href="https://highly-ambitious-barber-studio.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-9">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">highly-ambitious-barber-studio.vercel.app</span></div>
+              <div class="work-name">Highly Ambitious</div>
+              <div class="work-tagline">Champagne Luxe</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Minooka IL</span><span class="work-type">Barber Studio</span></div>
+          </a>
+
+          <a href="https://bogeys-barber-shop.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-10">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">bogeys-barber-shop.vercel.app</span></div>
+              <div class="work-name">Bogey's</div>
+              <div class="work-tagline">Lakeside Coastal</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Mendota IL</span><span class="work-type">Barbershop</span></div>
+          </a>
+
+          <a href="https://the-little-marketa-plano.vercel.app" target="_blank" rel="noopener" class="work-card fade-up">
+            <div class="work-preview theme-1">
+              <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">the-little-marketa-plano.vercel.app</span></div>
+              <div class="work-name">Little Marketa</div>
+              <div class="work-tagline">Warm Mexican Mercado</div>
+            </div>
+            <div class="work-meta"><span class="work-town">Plano IL</span><span class="work-type">Meat Market</span></div>
+          </a>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section style="padding-bottom: 60px;">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text fade-up">
+            <div class="eyebrow">Why me</div>
+            <h2 style="font-size: clamp(32px, 4vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px;">I'm not running an agency. I'm running an experiment.</h2>
+            <p>I work nights pulling business data from Google, Yelp, and social media, then build custom websites by hand for every local shop without one. <strong>By morning I've built ten.</strong> By the afternoon, I'm walking into the shops and showing the owners.</p>
+            <p>You're not getting a Squarespace template with your logo dropped on it. You're getting a site I designed from scratch to match your existing brand — your colors, your photography style, your booking system. <strong>If your Instagram is pink neon, your site will be pink neon. If your shop is rustic wood, your site is rustic wood.</strong></p>
+            <p>I'm based in Sandwich, Illinois, and I work outward from there — closest towns first. No subcontractors, no offshore work, no AI filler text. <strong>You pay $250 once and $25 a month. That's the whole deal.</strong></p>
+          </div>
+          <div class="about-stats fade-up">
+            <div class="about-stat"><div class="num">10</div><div class="label">Sites built one night</div></div>
+            <div class="about-stat"><div class="num">7</div><div class="label">Towns covered so far</div></div>
+            <div class="about-stat"><div class="num">100%</div><div class="label">Designed from scratch</div></div>
+            <div class="about-stat"><div class="num">$0</div><div class="label">Annual contract minimum</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="eyebrow" style="display: inline-flex; margin: 0 auto 16px;">Let's build something</div>
+        <h2>Walk in. Show them. <span class="accent">Close the deal.</span></h2>
+        <p>If your business doesn't have a real website yet, I probably already started yours. Email me your business name and I'll send you a free demo URL within 24 hours — no commitment, no card on file.</p>
+        <div class="contact-row">
+          <a href="mailto:johnnyrizzuto125@gmail.com?subject=I%20want%20a%20free%20demo&amp;body=Hey%20Johnathon%2C%20I%20saw%20your%20site.%20My%20business%20is%3A%20%5Bbusiness%20name%5D%20at%20%5Baddress%5D.%20Send%20me%20a%20demo." class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            johnnyrizzuto125@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 Johnathon Builds · Sandwich, IL</div>
+      <div>Built by hand · Deployed on Vercel</div>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-up on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
